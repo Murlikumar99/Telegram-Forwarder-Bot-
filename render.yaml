@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: save-restricted-content-bot
+    runtime: docker
+    plan: free
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: MONGO_DB
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: LOG_GROUP
+        sync: false
+      - key: FORCE_SUB
+        sync: false
+      - key: STRING
+        sync: false
+      - key: FREEMIUM_LIMIT
+        value: "0"
+      - key: PREMIUM_LIMIT
+        value: "500"

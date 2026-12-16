@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.session
+*.session-journal
+.env
+local_db/
+active_users.json
+downloads/
+*.temp
+2026-*.jpg
