@@ -12,7 +12,7 @@
 [![Render](https://img.shields.io/badge/Deploy-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://render.com/)
 [![Flask](https://img.shields.io/badge/Flask-Web_Health-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg-Media-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg?style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -107,6 +107,6 @@ python3 main.py
 
 **Maintained by [Murli Kumar](https://github.com/Murlikumar99) • Study Rise**
 
-Licensed under the [GNU General Public License v3.0](LICENSE)
+Licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)
 
 </div>
