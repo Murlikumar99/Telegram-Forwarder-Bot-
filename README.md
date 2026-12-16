@@ -18,6 +18,16 @@
 
 ---
 
+## 📖 About
+
+**Study Rise** is an open-source Telegram Forwarder & Content Saver Bot maintained by **[Murli Kumar](https://github.com/Murlikumar99)**. It is built to make saving, organizing, and forwarding educational courses, videos, PDFs, notes, and media effortless:
+
+- **Direct Forward First:** When forwarding is permitted in a public or private channel, the bot copies messages directly with **zero downloading**, keeping transfers near-instant.
+- **Restricted Mode Fallback:** When a channel or group disables forwarding/saving, your logged-in session securely fetches and re-uploads the media (with support for up to **4GB** files, custom thumbnails, captions, and topic groups).
+- **All-in-One Media Support:** Handles videos, PDFs, documents, audio, photos, and external links from 100+ sites via `yt-dlp`, with both **MongoDB** (for production on Render) and **local JSON** (for zero-setup local testing).
+
+---
+
 ## ✨ Key Features
 
 - **Zero-Download Direct Forwarding** — Instantly forwards/copies videos, PDFs, documents, photos, audio, and text without downloading whenever forwarding is allowed.
