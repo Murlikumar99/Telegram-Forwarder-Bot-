@@ -1,204 +1,112 @@
-<h1 align="center">
-  Save Restricted Content Bot v3
-</h1>
+<div align="center">
 
-The Save Restricted Content Bot is a stable Telegram bot developed by devgagan and TEAM SPY. It enables users to forward (no forward tag) messages from Telegram channels and groups, offering features such as custom thumbnail support and the ability to upload files up to 4GB. Additionally, the bot supports downloading videos from platforms like YouTube, Instagram, and Facebook, along with over 100 other sites(which ytdlp supports)
+# Study Rise — Telegram Forwarder & Content Saver Bot
 
-[Telegram](https://t.me/restbots) | [See Recent Updates](https://github.com/devgaganin/Save-Restricted-Content-Bot-V2/tree/v3#updates)
+**A fast, reliable Telegram bot built by [Murli Kumar](https://github.com/Murlikumar99) for forwarding, saving, and downloading content from public, private, and restricted Telegram channels/groups as well as 100+ media platforms.**
 
-### Star the repo it motivate us to update new features
-Please do start and max fork thanks 
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Pyrogram](https://img.shields.io/badge/Pyrofork-MTProto-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://github.com/TelegramPlayGround/pyrofork)
+[![Telethon](https://img.shields.io/badge/Telethon-Client-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://docs.telethon.dev/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Render](https://img.shields.io/badge/Deploy-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://render.com/)
+[![Flask](https://img.shields.io/badge/Flask-Web_Health-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![FFmpeg](https://img.shields.io/badge/FFmpeg-Media-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](LICENSE)
 
-## 📚 About This Branch
-- This branch is based on `Pyrogram V2` offering enhanced stability and a forced login feature. User are not forced to login in bot for public channels but for public groups and private channel they have to do login.
-- for detailed features scroll down to features section
-
----
-
-## 🔧 Features
-- Extract content from both public and private channels/groups.
-- Custom bot functionality added use `/setbot`
-- 128 bit encryption for data saving use @v3saverbot on telegram to generate `MASTER_KEY`, `IV_KEY`
-- Rename and forward content to other channels or users.
-- extract restricted content from other bots how to use format link like `https://botusername(without @)/message_id(get it from plus messenger)`
-- `/login` method along with `session` based login
-- Custom captions and thumbnails.
-- Auto-remove default video thumbnails.
-- Delete or replace words in filenames and captions.
-- Auto-pin messages if enabled.
-- download yt/insta/Twitter/fb ect normal ytdlp supported sites that supports best format
-- Login via phone number.
-- **Supports 4GB file uploads**: The bot can handle large file uploads, up to 4GB in size.
-- file splitter if not premium string
-- **Enhanced Timer**: Distinct timers for free and paid users to limit usage and improve service.
-- **Improved Looping**: Optimized looping for processing multiple files or links, reducing delays and enhancing performance.
-- **Premium Access**: Premium users enjoy faster processing speeds and priority queue management.
-- ~~ads setup shorlink ads token system~~
-- ~~fast uploader via `SpyLib` using Telethon modules and `mautrix bridge repo`~~ 
-- Directly upload to `topic` in any topic enabled group
-- real time download and uplaod progress, support chats, text , audio, video , video note sticker everything
-
-  
-## ⚡ Commands
-
-- **`start`**: 🚀 Start the bot.
-- **`batch`**: 🫠 Extract in bulk.
-- **`login`**: 🔑 Get into the bot.
-- **`single`**: Process single link.
-- **`setbot`**: add your custome bot.
-- **`logout`**: 🚪 Get out of the bot.
-- **`adl`**: 👻 Download audio from 30+ sites.
-- **`dl`**: 💀 Download videos from 30+ sites.
-- **`transfer`**: 💘 Gift premium to others.
-- **`status`**: ⌛ Get your plan details.
-- **`add`**: ➕ Add user to premium.
-- **`rem`**: ➖ Remove user from premium.
-- **`rembot`**: remove your custome bot.
-- **`session`**: 🧵 Generate Pyrogramv2 session.
-- **`settings`**: ⚙️ Personalize settings.
-- **`stats`**: 📊 Get stats of the bot.
-- **`plan`**: 🗓️ Check our premium plans.
-- **`terms`**: 🥺 Terms and conditions.
-- **`help`**: ❓ Help if you're new.
-- **`cancel`**: 🚫 Cancel batch process.
-
-
-## ⚙️ Required Variables
-
-<details>
-<summary><b>Click to view required variables</b></summary>
-
-To run the bot, you'll need to configure a few sensitive variables. Here's how to set them up securely:
-
-- **`API_ID`**: Your API ID from [telegram.org](https://my.telegram.org/auth).
-- **`API_HASH`**: Your API Hash from [telegram.org](https://my.telegram.org/auth).
-- **`BOT_TOKEN`**: Get your bot token from [@BotFather](https://t.me/botfather).
-- **`OWNER_ID`**: Use [@missrose_bot](https://t.me/missrose_bot) to get your user ID by sending `/info`.
-- **`CHANNEL_ID`**: The ID of the channel for forced subscription.
-- **`LOG_GROUP`**: A group or channel where the bot logs messages. Forward a message to [@userinfobot](https://t.me/userinfobot) to get your channel/group ID.
-- **`MONGO_DB`**: A MongoDB URL for storing session data (recommended for security).
-  
-### Additional Configuration Options:
-- **`STRING`**: (Optional) Add your **premium account session string** here to allow 4GB file uploads. This is **optional** and can be left empty if not used.
-- **`FREEMIUM_LIMIT`**: Default is `0`. Set this to any value you want to allow free users to extract content. If set to `0`, free users will not have access to any extraction features.
-- **`PREMIUM_LIMIT`**: Default is `500`. This is the batch limit for premium users. You can customize this to allow premium users to process more links/files in one batch.
-- **`YT_COOKIES`**: Yt cookies for downloading yt videos 
-- **`INSTA_COOKIES`**: If you want to enable instagram downloading fill cookiesn
-
-**How to get cookies ??** : use mozila firfox if on android or use chrome on desktop and download extension get this cookie or any Netscape Cookies (HTTP Cookies) extractor and use that 
-
-### Monetization (Optional):
-- **`WEBSITE_URL`**: (Optional) This is the domain for your monetization short link service. Provide the shortener's domain name, for example: `upshrink.com`. Do **not** include `www` or `https://`. The default link shortener is already set.
-- **`AD_API`**: (Optional) The API key from your link shortener service (e.g., **Upshrink**, **AdFly**, etc.) to monetize links. Enter the API provided by your shortener.
-
-> **Important:** Always keep your credentials secure! Never hard-code them in the repository. Use environment variables or a `.env` file.
-
-</details>
+</div>
 
 ---
 
-## 🚀 Deployment Guide
+## ✨ Key Features
 
-<details>
-<summary><b>Deploy on VPS</b></summary>
-
-1. Fork the repo.
-2. Update `config.py` with your values.
-3. Run the following:
-   ```bash
-   sudo apt update
-   sudo apt install ffmpeg git python3-pip
-   git clone your_repo_link
-   cd your_repo_name
-   pip3 install -r requirements.txt
-   python3 main.py
-   ```
-
-- To run the bot in the background:
-  ```bash
-  screen -S gagan
-  python3 main.py
-  ```
-  - Detach: `Ctrl + A`, then `Ctrl + D`
-  - To stop: `screen -r gagan` and `screen -S gagan -X quit`
-
-</details>
-
-<details>
-<summary><b>Deploy on Heroku</b></summary>
-
-1. Fork and Star the repo.
-2. Click [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy).
-3. Enter required variables and click deploy ✅.
-
-</details>
-
-<details>
-<summary><b>Deploy on Render</b></summary>
-
-1. Fork and star the repo.
-2. Edit `config.py` or set environment variables on Render.
-3. Go to [render.com](https://render.com), sign up/log in.
-4. Create a new web service, select the free plan.
-5. Connect your GitHub repo and deploy ✅.
-
-</details>
-
-<details>
-<summary><b>Deploy on Koyeb</b></summary>
-
-1. Fork and star the repo.
-2. Edit `config.py` or set environment variables on Koyeb.
-3. Create a new service, select `Dockerfile` as build type.
-4. Connect your GitHub repo and deploy ✅.
-
-</details>
-
----
-### ⚠️ Must Do: Secure Your Sensitive Variables
-
-**Do not expose sensitive variables (e.g., `API_ID`, `API_HASH`, `BOT_TOKEN`) on GitHub. Use environment variables to keep them secure.**
-
-### Configuring Variables Securely:
-
-- **On VPS or Local Machine:**
-  - Use a text editor to edit `config.py`:
-    ```bash
-    nano config.py
-    ```
-  - Alternatively, export as environment variables:
-    ```bash
-    export API_ID=your_api_id
-    export API_HASH=your_api_hash
-    export BOT_TOKEN=your_bot_token
-    ```
-
-- **For Cloud Platforms (Heroku, Railway, etc.):**
-  - Set environment variables directly in your platform’s dashboard.
-
-- **Using `.env` File:**
-  - Create a `.env` file and add your credentials:
-    ```
-    API_ID=your_api_id
-    API_HASH=your_api_hash
-    BOT_TOKEN=your_bot_token
-    ```
-  - Make sure to add `.env` to `.gitignore` to prevent it from being pushed to GitHub.
-
-**Why This is Important?**
-Your credentials can be stolen if pushed to a public repository. Always keep them secure by using environment variables or local configuration files.
+- **Zero-Download Direct Forwarding** — Instantly forwards/copies videos, PDFs, documents, photos, audio, and text without downloading whenever forwarding is allowed.
+- **Restricted Content Bypass** — Automatically falls back to secure download & re-upload for channels/groups where saving or forwarding is restricted.
+- **Full Channel & Invite Link Extraction** — Paste a public channel link (`https://t.me/channel`), private channel link (`https://t.me/c/123456`), or private invite link (`https://t.me/+...`) to extract all videos, PDFs, and files automatically.
+- **Unlimited Batch & Single Processing** — No artificial message caps or forced channel-join gates.
+- **Up to 4GB File Uploads** — Supports large media uploads via optional premium user session (`STRING`) or automatic splitting.
+- **100+ Site Media Downloader** — Built-in `yt-dlp` support for YouTube, Instagram, Facebook, X/Twitter, and more (`/dl` & `/adl`).
+- **Custom Settings & Encryption** — Custom thumbnails, captions, word replacement/removal, topic group uploads (`-100ID/TOPIC_ID`), and AES-GCM encrypted user sessions.
+- **Zero-Config Local Testing** — Automatically falls back to a local JSON database (`./local_db`) when `MONGO_DB` is not set.
 
 ---
 
-## 🛠️ Terms of Use
+## 🛠️ Tech Stack
 
-Visit the [Terms of Use](https://github.com/devgaganin/Save-Restricted-Content-Bot-Repo/blob/master/TERMS_OF_USE.md) page to review and accept the guidelines.
-## Important Note
+| Component | Technology |
+| :--- | :--- |
+| **Language** | Python 3.10+ (`asyncio`) |
+| **Telegram Clients** | Pyrofork (Pyrogram V2) & Telethon |
+| **Database** | MongoDB (`motor` async driver) + Local JSON fallback |
+| **Media & Thumbnails** | FFmpeg, `ffprobe`, OpenCV, Pillow, `yt-dlp`, Mutagen |
+| **Security** | `cryptography` (PBKDF2-HMAC + AES-GCM) |
+| **Web Server / Healthcheck** | Flask |
+| **Deployment** | Docker & Render Blueprint (`render.yaml`) |
 
-**Note**: Changing the terms and commands doesn't magically make you a developer. Real development involves understanding the code, writing new functionalities, and debugging issues, not just renaming things. If only it were that easy!
+---
 
+## ⚡ Bot Commands
 
-<h3 align="center">
-  Developed with ❤️ by <a href="https://t.me/restbots"> Gagan </a>
-</h3>
+| Command | Description |
+| :--- | :--- |
+| `/start` | Start the bot |
+| `/login` | Log in with your Telegram account for private channels |
+| `/logout` | Terminate and remove your saved session |
+| `/batch` | Extract a range of posts from a link |
+| `/single` | Process a single post link |
+| `/stop` / `/cancel` | Stop an active extraction or login flow |
+| `/setbot` / `/rembot` | Add or remove a custom bot token |
+| `/settings` | Configure chat ID, caption, rename tag, thumbnail, and word filters |
+| `/dl <url>` | Download video from supported platforms |
+| `/adl <url>` | Download audio (MP3 with cover art) from supported platforms |
+| `/status` | Check login and account status |
+| `/help` | View command help |
 
+---
+
+## ⚙️ Environment Variables
+
+See [`.env.example`](.env.example) for a ready-to-use template:
+
+| Variable | Required | Description |
+| :--- | :---: | :--- |
+| `API_ID` | Yes | Telegram API ID from [my.telegram.org](https://my.telegram.org) |
+| `API_HASH` | Yes | Telegram API Hash from [my.telegram.org](https://my.telegram.org) |
+| `BOT_TOKEN` | Yes | Bot token from [@BotFather](https://t.me/BotFather) |
+| `MONGO_DB` | Prod | MongoDB Atlas URI (leave empty locally to use `./local_db`) |
+| `DB_NAME` | No | Database name (default: `telegram_downloader`) |
+| `OWNER_ID` | Yes | Space-separated Telegram user ID(s) of bot owner(s) |
+| `LOG_GROUP` | No | Group/channel ID for logs and >2GB transfers |
+| `STRING` | No | Optional Pyrogram session string for 4GB uploads |
+
+---
+
+## 🚀 Deployment
+
+### 1. Deploy on Render (One-Click Blueprint)
+
+1. Push/fork this repository on GitHub.
+2. In Render, click **New + → Blueprint** (or **Web Service** with **Docker** runtime) and connect this repository.
+3. Render automatically reads [`render.yaml`](render.yaml) and [`Dockerfile`](Dockerfile), installs `ffmpeg` and Python dependencies, and binds the Flask healthcheck to `$PORT`.
+4. Add your environment variables (`API_ID`, `API_HASH`, `BOT_TOKEN`, `MONGO_DB`, `OWNER_ID`) and deploy.
+
+### 2. Run Locally (No MongoDB Needed)
+
+```bash
+git clone https://github.com/Murlikumar99/Telegram-Forwarder-Bot-.git
+cd Telegram-Forwarder-Bot-
+pip install -r requirements.txt
+cp .env.example .env
+# Edit .env with API_ID, API_HASH, BOT_TOKEN, OWNER_ID (leave MONGO_DB empty for local JSON DB)
+python3 main.py
+```
+
+---
+
+<div align="center">
+
+**Maintained by [Murli Kumar](https://github.com/Murlikumar99) • Study Rise**
+
+Licensed under the [GNU General Public License v3.0](LICENSE)
+
+</div>
