@@ -496,12 +496,12 @@ async def fetch_channel_videos(c, m, chat_id, lt, uid):
             try:
                 copied = False
                 try:
-                    await bot_client.copy_message(
+                    res_copy = await bot_client.copy_message(
                         chat_id=m.chat.id,
                         from_chat_id=chat_id,
                         message_id=msg.id,
                     )
-                    copied = True
+                    copied = bool(res_copy)
                 except Exception:
                     if msg.text and not msg.media:
                         try:
@@ -509,14 +509,14 @@ async def fetch_channel_videos(c, m, chat_id, lt, uid):
                             copied = True
                         except Exception:
                             pass
-                    elif bot_username:
+                    elif bot_username and msg.media:
                         try:
-                            await uc.copy_message(
+                            res_copy = await uc.copy_message(
                                 chat_id=bot_username,
                                 from_chat_id=chat_id,
                                 message_id=msg.id,
                             )
-                            copied = True
+                            copied = bool(res_copy)
                         except Exception:
                             pass
 
@@ -580,24 +580,29 @@ async def text_handler(c, m):
         try:
             chat_ref = int(i) if str(i).lstrip('-').isdigit() else i
             try:
-                await bot_client.copy_message(chat_id=m.chat.id, from_chat_id=chat_ref, message_id=d)
-                await pt.edit("1/1: Forwarded directly.")
-                return
+                res_copy = await bot_client.copy_message(chat_id=m.chat.id, from_chat_id=chat_ref, message_id=d)
+                if res_copy:
+                    await pt.edit("1/1: Forwarded directly.")
+                    return
             except Exception:
                 pass
 
             msg = await get_msg(bot_client, uc or bot_client, i, d, lt)
             if msg:
+                if not msg.media and not msg.text:
+                    await pt.edit("Skipped: This is a service message (no media or text).")
+                    return
                 bot_me = await bot_client.get_me()
                 if msg.text and not msg.media:
                     await bot_client.send_message(m.chat.id, text=msg.text.markdown)
                     await pt.edit("1/1: Sent.")
                     return
-                if uc and bot_me.username:
+                if uc and bot_me.username and msg.media:
                     try:
-                        await uc.copy_message(chat_id=bot_me.username, from_chat_id=msg.chat.id, message_id=msg.id)
-                        await pt.edit("1/1: Forwarded directly.")
-                        return
+                        res_copy = await uc.copy_message(chat_id=bot_me.username, from_chat_id=msg.chat.id, message_id=msg.id)
+                        if res_copy:
+                            await pt.edit("1/1: Forwarded directly.")
+                            return
                     except Exception:
                         pass
                 res = await process_msg(bot_client, uc or bot_client, msg, str(m.chat.id), lt, uid, i)
