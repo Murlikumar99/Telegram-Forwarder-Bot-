@@ -453,6 +453,8 @@ async def fetch_channel_videos(c, m, chat_id, lt, uid):
         await m.reply_text("Please /login first to fetch all content from a channel.")
         return
     bot_client = await get_ubot(uid) or c
+    bot_me = await bot_client.get_me()
+    bot_username = bot_me.username
     pt = await m.reply_text(f"🔍 Fetching all content (videos, PDFs, files, etc.) from `{chat_id}` (unlimited)...")
     emp[chat_id] = True
 
@@ -492,17 +494,36 @@ async def fetch_channel_videos(c, m, chat_id, lt, uid):
             processed += 1
             await update_batch_progress(uid, processed, success)
             try:
+                copied = False
                 try:
                     await bot_client.copy_message(
                         chat_id=m.chat.id,
                         from_chat_id=chat_id,
                         message_id=msg.id,
                     )
+                    copied = True
+                except Exception:
+                    if msg.text and not msg.media:
+                        try:
+                            await bot_client.send_message(m.chat.id, text=msg.text.markdown)
+                            copied = True
+                        except Exception:
+                            pass
+                    elif bot_username:
+                        try:
+                            await uc.copy_message(
+                                chat_id=bot_username,
+                                from_chat_id=chat_id,
+                                message_id=msg.id,
+                            )
+                            copied = True
+                        except Exception:
+                            pass
+
+                if copied:
                     success += 1
                     await asyncio.sleep(1)
                     continue
-                except Exception:
-                    pass
 
                 res = await process_msg(bot_client, uc, msg, str(m.chat.id), lt, uid, chat_id)
                 if "Done" in res or "Copied" in res or "Sent" in res:
