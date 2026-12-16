@@ -123,15 +123,15 @@ async def get_msg(c, u, i, d, lt):
                 try:
                     async for _ in u.get_dialogs(limit=50): pass
                     
-                    # Try with -100 prefix first
+                    # Try with -100 prefix first (use int chat_id for Pyrogram)
                     if str(i).startswith('-100'):
-                        chat_id_100 = i
-                        # For - prefix, remove -100 and add just -
-                        base_id = str(i)[4:]  # Remove -100
-                        chat_id_dash = f"-{base_id}"
-                    elif i.isdigit():
-                        chat_id_100 = f"-100{i}"
-                        chat_id_dash = f"-{i}"
+                        chat_id_100 = int(i)
+                        base_id = str(i)[4:]
+                        chat_id_dash = int(f"-{base_id}")
+                    elif str(i).lstrip('-').isdigit():
+                        num = str(i).lstrip('-')
+                        chat_id_100 = int(f"-100{num}")
+                        chat_id_dash = int(f"-{num}")
                     else:
                         chat_id_100 = i
                         chat_id_dash = i
@@ -578,12 +578,32 @@ async def text_handler(c, m):
             await pt.edit("Please /login first to access private channels.")
             return
         try:
+            chat_ref = int(i) if str(i).lstrip('-').isdigit() else i
+            try:
+                await bot_client.copy_message(chat_id=m.chat.id, from_chat_id=chat_ref, message_id=d)
+                await pt.edit("1/1: Forwarded directly.")
+                return
+            except Exception:
+                pass
+
             msg = await get_msg(bot_client, uc or bot_client, i, d, lt)
             if msg:
+                bot_me = await bot_client.get_me()
+                if msg.text and not msg.media:
+                    await bot_client.send_message(m.chat.id, text=msg.text.markdown)
+                    await pt.edit("1/1: Sent.")
+                    return
+                if uc and bot_me.username:
+                    try:
+                        await uc.copy_message(chat_id=bot_me.username, from_chat_id=msg.chat.id, message_id=msg.id)
+                        await pt.edit("1/1: Forwarded directly.")
+                        return
+                    except Exception:
+                        pass
                 res = await process_msg(bot_client, uc or bot_client, msg, str(m.chat.id), lt, uid, i)
                 await pt.edit(f"1/1: {res}")
             else:
-                await pt.edit("Message not found.")
+                await pt.edit("Message not found (make sure your logged-in account has joined this private channel).")
         except Exception as e:
             await pt.edit(f"Error: {str(e)[:50]}")
         return
