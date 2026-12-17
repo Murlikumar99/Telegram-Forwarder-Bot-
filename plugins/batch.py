@@ -195,7 +195,7 @@ async def get_uclient(uid):
     if xxx:
         try:
             ss = dcs(xxx)
-            gg = Client(f'{uid}_client', api_id=API_ID, api_hash=API_HASH, device_model="Study Rise", session_string=ss, max_concurrent_transmissions=5)
+            gg = Client(f'{uid}_client', api_id=API_ID, api_hash=API_HASH, device_model="Study Rise", session_string=ss, in_memory=True, max_concurrent_transmissions=5)
             await gg.start()
             await upd_dlg(gg)
             UC[uid] = gg

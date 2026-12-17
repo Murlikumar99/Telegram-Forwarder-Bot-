@@ -28,8 +28,13 @@ async def login_command(client, message):
     if not message.from_user:
         return
     user_id = message.from_user.id
+    old_cache = login_cache.pop(user_id, None)
+    if old_cache and 'temp_client' in old_cache:
+        try:
+            await old_cache['temp_client'].disconnect()
+        except Exception:
+            pass
     set_user_step(user_id, STEP_PHONE)
-    login_cache.pop(user_id, None)
     try:
         await message.delete()
     except Exception:
@@ -136,10 +141,12 @@ async def handle_login_steps(client, message):
                     ] = sent_code.phone_code_hash
                 login_cache[user_id]['temp_client'] = temp_client
                 set_user_step(user_id, STEP_CODE)
+                code_via = getattr(sent_code.type, "name", str(sent_code.type))
                 await edit_message_safely(status_msg,
-                    """✅ Verification code sent to your Telegram account.
+                    f"""✅ Verification code sent via **{code_via}**.
                     
-Please enter the code you received like 1 2 3 4 5 (i.e seperated by space):"""
+Please enter the code you received like `1 2 3 4 5` (separated by space).
+If you didn't receive it, send `resend` to request SMS:"""
                     )
             except BadRequest as e:
                 await edit_message_safely(status_msg,
@@ -148,10 +155,19 @@ Please try again with /login.""")
                 await temp_client.disconnect()
                 set_user_step(user_id, None)
         elif step == STEP_CODE:
-            code = text.replace(' ', '')
             phone = login_cache[user_id]['phone']
             phone_code_hash = login_cache[user_id]['phone_code_hash']
             temp_client = login_cache[user_id]['temp_client']
+            if text.lower() == 'resend':
+                try:
+                    resent = await temp_client.resend_code(phone, phone_code_hash)
+                    login_cache[user_id]['phone_code_hash'] = resent.phone_code_hash
+                    code_via = getattr(resent.type, "name", str(resent.type))
+                    await edit_message_safely(status_msg, f"📩 Code resent via **{code_via}**. Please enter it like `1 2 3 4 5`:")
+                except Exception as e:
+                    await edit_message_safely(status_msg, f"❌ Resend failed: {str(e)}\nPlease enter the code or try /login again.")
+                return
+            code = text.replace(' ', '')
             try:
                 await edit_message_safely(status_msg, '🔄 Verifying code...')
                 await temp_client.sign_in(phone, phone_code_hash, code)
