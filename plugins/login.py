@@ -167,7 +167,10 @@ Please try again with /login.""")
                 except Exception as e:
                     await edit_message_safely(status_msg, f"❌ Resend failed: {str(e)}\nPlease enter the code or try /login again.")
                 return
-            code = text.replace(' ', '')
+            code = ''.join(filter(str.isdigit, text))
+            if not code:
+                await edit_message_safely(status_msg, '❌ Please enter digits only (like `1 2 3 4 5`) or send `resend`.')
+                return
             try:
                 await edit_message_safely(status_msg, '🔄 Verifying code...')
                 await temp_client.sign_in(phone, phone_code_hash, code)
@@ -188,7 +191,10 @@ Please try again with /login.""")
                     """🔒 Two-step verification is enabled.
 Please enter your password:"""
                     )
-            except (PhoneCodeInvalid, PhoneCodeExpired) as e:
+            except PhoneCodeInvalid:
+                await edit_message_safely(status_msg,
+                    '❌ Invalid code. Please check the latest code from Telegram and enter it again (like `1 2 3 4 5`), or send `resend`:')
+            except PhoneCodeExpired as e:
                 await edit_message_safely(status_msg,
                     f'❌ {str(e)}. Please try again with /login.')
                 await temp_client.disconnect()
