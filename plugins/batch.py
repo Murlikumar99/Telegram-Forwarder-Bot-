@@ -177,7 +177,7 @@ async def get_ubot(uid):
     if not bt: return None
     if uid in UB: return UB.get(uid)
     try:
-        bot = Client(f"user_{uid}", bot_token=bt, api_id=API_ID, api_hash=API_HASH)
+        bot = Client(f"user_{uid}", bot_token=bt, api_id=API_ID, api_hash=API_HASH, max_concurrent_transmissions=5)
         await bot.start()
         UB[uid] = bot
         return bot
@@ -195,7 +195,7 @@ async def get_uclient(uid):
     if xxx:
         try:
             ss = dcs(xxx)
-            gg = Client(f'{uid}_client', api_id=API_ID, api_hash=API_HASH, device_model="Study Rise", session_string=ss)
+            gg = Client(f'{uid}_client', api_id=API_ID, api_hash=API_HASH, device_model="Study Rise", session_string=ss, max_concurrent_transmissions=5)
             await gg.start()
             await upd_dlg(gg)
             UC[uid] = gg
@@ -217,7 +217,10 @@ async def prog(c, t, C, h, m, st):
         bar = '🟢' * int(p / 10) + '🔴' * (10 - int(p / 10))
         speed = c / (time.time() - st) / (1024 * 1024) if time.time() > st else 0
         eta = time.strftime('%M:%S', time.gmtime((t - c) / (speed * 1024 * 1024))) if speed > 0 else '00:00'
-        await C.edit_message_text(h, m, f"__**Study Rise...**__\n\n{bar}\n\n⚡**__Completed__**: {c_mb:.2f} MB / {t_mb:.2f} MB\n📊 **__Done__**: {p:.2f}%\n🚀 **__Speed__**: {speed:.2f} MB/s\n⏳ **__ETA__**: {eta}\n\n**__Powered by Murli Kumar | Study Rise__**")
+        try:
+            await C.edit_message_text(h, m, f"__**Study Rise...**__\n\n{bar}\n\n⚡**__Completed__**: {c_mb:.2f} MB / {t_mb:.2f} MB\n📊 **__Done__**: {p:.2f}%\n🚀 **__Speed__**: {speed:.2f} MB/s\n⏳ **__ETA__**: {eta}\n\n**__Powered by Murli Kumar | Study Rise__**")
+        except Exception:
+            pass
         if p >= 100: P.pop(m, None)
 
 async def send_direct(c, m, tcid, ft=None, rtmid=None):
@@ -533,7 +536,7 @@ async def fetch_channel_videos(c, m, chat_id, lt, uid):
                     await pt.edit(f"Item {processed}: Error - {str(e)[:30]}")
                 except Exception:
                     pass
-            await asyncio.sleep(3)
+            await asyncio.sleep(1)
         else:
             if processed == 0:
                 await pt.edit("No content found in this channel.")
@@ -729,7 +732,7 @@ async def text_handler(c, m):
                     try: await pt.edit(f'{j+1}/{n}: Error - {str(e)[:30]}')
                     except: pass
                 
-                await asyncio.sleep(10)
+                await asyncio.sleep(1.5)
             
             if j+1 == n:
                 await m.reply_text(f'Batch Completed ✅ Success: {success}/{n}')
